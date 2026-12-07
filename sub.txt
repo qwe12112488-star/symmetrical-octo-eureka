@@ -1,1 +1,35 @@
-dmxlc3M6Ly83MDJlNmNlYy0wMTQxLTRmZmEtOTE4Ni0yM2RkOTVlNmYxNzNAb2NlbXItMjYwNi01NGMxLTEtNmYtLTI2NC1iOS5ydW4ucGluZ2d5LWZyZWUubGluazo0Njc0MT9lbmNyeXB0aW9uPW5vbmUmZmxvdz14dGxzLXJwcngtdmlzaW9uJnNlY3VyaXR5PXJlYWxpdHkmc25pPXd3dy5taWNyb3NvZnQuY29tJmZwPWNocm9tZSZwYms9cWtBaTRrelNiSlhNZE9kckQxcHpnUTRtS0R3ckNIMHVYa1hsNi1YdFdodyZzaWQ9YmIxZjVkNDMxNGVjMTMzMCZ0eXBlPXRjcCNlZ3Jlc3MtdnBuZ2F0ZQ==
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  nameserver:
+    - 223.5.5.5
+    - 8.8.8.8
+proxies:
+  - name: egress-vpngate
+    type: vless
+    server: ocemr-2606-54c1-1-6f--264-b9.run.pinggy-free.link
+    port: 46741
+    uuid: 702e6cec-0141-4ffa-9186-23dd95e6f173
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.microsoft.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: qkAi4kzSbJXMdOdrD1pzgQ4mKDwrCH0uXkXl6-XtWhw
+      short-id: bb1f5d4314ec1330
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - egress-vpngate
+      - DIRECT
+rules:
+  - MATCH,PROXY
